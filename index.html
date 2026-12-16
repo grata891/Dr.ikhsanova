@@ -144,6 +144,12 @@ footer a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-r
  .booking{grid-template-columns:minmax(0,1fr);gap:15px}
  .pic{min-height:210px}
 }
+
+.guide-actions{min-width:0}
+.guide-preview{display:block;text-align:center;font-size:12px;margin-top:10px;text-underline-offset:3px;color:var(--mute)}
+.guide .guide-download-help{font-size:12px;line-height:1.5;margin-top:8px}
+@media(max-width:760px){.guide-actions{grid-column:1/-1;width:100%}}
+
 </style>
 </head>
 <body>
@@ -169,10 +175,14 @@ footer a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-r
     <li>Что можно пройти на приёме</li>
    </ul>
   </div>
+  <div class="guide-actions">
   <a class="guide-download" id="guide-download" href="./Dr.Ikhsanova%20Meiramgul.pdf" download="Dr.Ikhsanova Meiramgul.pdf">
-   <span><span class="download-label">Скачать бесплатный гайд</span><span class="download-meta">PDF · 9 страниц · без регистрации</span></span>
+   <span><span class="download-label">Скачать бесплатный гайд</span><span class="download-meta">PDF · 9 страниц · просмотр и скачивание</span></span>
    <span class="download-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></span>
   </a>
+  <a class="guide-preview" id="guide-preview" href="./Dr.Ikhsanova%20Meiramgul.pdf" target="_blank" rel="noopener">Открыть PDF отдельно</a>
+  <p class="guide-download-help" id="guide-download-help" hidden>Если файл открылся без скачивания, воспользуйтесь значком скачивания в PDF или откройте сайт в Chrome / Safari.</p>
+  </div>
  </section>
 
  <section class="booking" aria-labelledby="booking-title">
@@ -254,5 +264,47 @@ footer a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-r
  <footer><a href="https://instagram.com/dr.meiramgulikhsanova" target="_blank" rel="noopener">@dr.meiramgulikhsanova</a></footer>
 </main>
 
+<script>
+(function(){
+ const button=document.getElementById('guide-download');
+ const preview=document.getElementById('guide-preview');
+ const help=document.getElementById('guide-download-help');
+ if(!button||!preview||!window.fetch||!window.URL||!URL.createObjectURL)return;
+ const pdf=preview.href;
+ let objectUrl=null, pending=null;
+ function prepare(){
+  if(!pending){
+   pending=fetch(pdf,{credentials:'same-origin'}).then(function(response){
+    if(!response.ok)throw new Error('PDF unavailable');
+    return response.blob();
+   }).then(function(blob){
+    objectUrl=URL.createObjectURL(new Blob([blob],{type:'application/pdf'}));
+    return objectUrl;
+   }).catch(function(){pending=null;return null;});
+  }
+  return pending;
+ }
+ function save(url){
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='Dr.Ikhsanova Meiramgul.pdf';
+  link.style.display='none';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+ }
+ prepare();
+ button.addEventListener('click',function(event){
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  help.hidden=false;
+  if(objectUrl){save(objectUrl);window.open(pdf,'_blank','noopener');}
+  else{
+   window.open(pdf,'_blank','noopener');
+   prepare().then(function(url){save(url||pdf);});
+  }
+ });
+})();
+</script>
 </body>
 </html>
