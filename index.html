@@ -91,15 +91,24 @@ footer a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-r
  .loc .btn{grid-column:1/-1}
 }
 
-/* Patient guide: displayed only when the PDF is available */
-.guide{grid-column:1/-1;border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,30px) clamp(22px,3.4vw,40px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center}
+/* Patient guide — editorial card, secondary to appointment */
+.guide{grid-column:1/-1;position:relative;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px) clamp(20px,3.4vw,40px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;background:light-dark(#fcf8f5,#211016)}
 .guide[hidden]{display:none}
-.guide h2{font-size:24px;line-height:1.25}
-.guide p{color:var(--mute);margin-top:7px;font-size:15px}
-.guide .meta{font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px}
-.guide .btn{background:var(--wine);color:#f6ecee;border-color:var(--gold);font-size:15px;min-height:50px}
-.guide .btn:hover{background:var(--wine-2)}
-@media(max-width:760px){.guide{grid-row:2;grid-template-columns:auto minmax(0,1fr)}.guide .btn{grid-column:1/-1}}
+.guide .guide-book{width:56px;height:72px;position:relative;display:flex;align-items:center;justify-content:center;flex:none;background:var(--wine);color:var(--gold-lt);border-radius:5px 9px 9px 5px;border-left:4px solid var(--gold);box-shadow:0 3px 8px #3e10201a}
+.guide-book::after{content:"";position:absolute;inset:5px;border:1px solid #cba97866;border-radius:2px 5px 5px 2px;pointer-events:none}
+.guide-book span{font:400 23px/1 var(--serif)}
+.guide h2{font-size:clamp(21px,2.5vw,26px);line-height:1.3}
+.guide p{color:var(--mute);margin-top:7px;font-size:15px;line-height:1.5}
+.guide .meta{font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px}
+.guide .guide-download{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:72px;padding:12px 14px 12px 21px;border:1px solid var(--gold);border-radius:16px;background:linear-gradient(115deg,#55182d,#3e1020);color:#fff7ee;text-decoration:none;box-shadow:0 4px 10px #3e10201a;transition:box-shadow .2s,background .2s,transform .2s;text-align:left}
+.guide-download .download-label{display:block;font:600 16px/1.35 var(--sans)}
+.guide-download .download-meta{display:block;margin-top:5px;font:400 12px/1.35 var(--sans);color:#e2c99f}
+.guide-download .download-icon{display:grid;place-items:center;width:42px;height:42px;flex:none;border:1px solid #cba97899;border-radius:50%;background:#cba978;color:#3e1020}
+.guide-download svg{width:21px;height:21px}
+.guide-download:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media(hover:hover){.guide-download:hover{background:linear-gradient(115deg,#69233b,#481326);box-shadow:0 6px 15px #3e10202b}}
+@media(prefers-reduced-motion:no-preference){.guide-download:active{transform:translateY(1px)}}
+@media(max-width:760px){.guide{grid-row:2;grid-template-columns:auto minmax(0,1fr);gap:16px}.guide .guide-download{grid-column:1/-1;width:100%}}
 </style>
 </head>
 <body>
@@ -168,14 +177,17 @@ footer a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-r
  </div>
 
 
- <section class="guide" id="patient-guide" hidden aria-labelledby="guide-title">
-  <div class="pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></div>
+ <section class="guide" id="patient-guide" aria-labelledby="guide-title">
+  <div class="guide-book" aria-hidden="true"><span>MI</span></div>
   <div>
-   <p class="meta">Женское здоровье · PDF · 9 страниц</p>
+   <p class="meta">Женское здоровье</p>
    <h2 id="guide-title">Памятка пациентке</h2>
    <p>Ваш визит к гинекологу: как подготовиться к приёму спокойно и без лишних обследований.</p>
   </div>
-  <a class="btn" id="guide-download" href="./Dr.Ikhsanova%20Meiramgul.pdf" download="Dr.Ikhsanova Meiramgul.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Скачать памятку</a>
+  <a class="guide-download" id="guide-download" href="./Dr.Ikhsanova%20Meiramgul.pdf" download="Dr.Ikhsanova Meiramgul.pdf">
+   <span><span class="download-label">Скачать памятку</span><span class="download-meta">PDF · 9 страниц · 1,23 МБ</span></span>
+   <span class="download-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></span>
+  </a>
  </section>
 
  <section class="loc">
@@ -189,13 +201,6 @@ footer a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-r
 
  <footer><a href="https://instagram.com/dr.meiramgulikhsanova" target="_blank" rel="noopener">@dr.meiramgulikhsanova</a></footer>
 </main>
-<script>
-(function(){
- const link=document.getElementById('guide-download');
- fetch(link.href,{method:'HEAD',cache:'no-cache'}).then(function(response){
-  if(response.ok && (response.headers.get('content-type')||'').toLowerCase().includes('application/pdf')) document.getElementById('patient-guide').hidden=false;
- }).catch(function(){});
-})();
-</script>
+
 </body>
 </html>
