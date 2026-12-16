@@ -109,6 +109,41 @@ footer a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-r
 @media(hover:hover){.guide-download:hover{background:linear-gradient(115deg,#69233b,#481326);box-shadow:0 6px 15px #3e10202b}}
 @media(prefers-reduced-motion:no-preference){.guide-download:active{transform:translateY(1px)}}
 @media(max-width:760px){.guide{grid-row:2;grid-template-columns:auto minmax(0,1fr);gap:16px}.guide .guide-download{grid-column:1/-1;width:100%}}
+
+/* Patient journey: useful guide first, optional direct booking next */
+.who{gap:0;justify-content:center;padding:clamp(32px,4vw,48px) clamp(28px,4.6vw,56px)}
+.guide{grid-row:auto;grid-template-columns:auto minmax(0,1fr) minmax(240px,auto);align-items:center;border-color:light-dark(#cba978,#8e6650);background:light-dark(#fffaf5,#29141c)}
+.guide .guide-book{align-self:start;width:76px;height:100px;margin-top:3px}
+.guide-book span{font-size:29px}
+.guide .meta{color:light-dark(#80523c,#e2c99f);font-weight:600}
+.guide h2{font-size:clamp(24px,3vw,32px);color:light-dark(#3e1020,#f6ecee)}
+.guide-topics{list-style:none;padding:0;margin:13px 0 0;display:grid;gap:5px;font-size:14px;line-height:1.45;color:var(--ink)}
+.guide-topics li{display:flex;gap:9px;align-items:baseline}
+.guide-topics li::before{content:"";display:inline-block;width:5px;height:5px;flex:0 0 5px;border-radius:50%;background:#b08a58;transform:translateY(-2px)}
+.guide .guide-download{min-height:76px;gap:12px}
+.booking{grid-column:1/-1;border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,30px) clamp(20px,3.4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.booking-meta{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--mute);margin-bottom:7px}
+.booking h2{font-size:clamp(22px,2.6vw,27px);line-height:1.3}
+.booking-copy>p:not(.booking-meta){font-size:15px;color:var(--mute);margin-top:7px;line-height:1.5}
+.booking-copy .booking-note{font-size:12px!important}
+.booking .btn.main{min-height:56px;padding:0 20px;white-space:normal;text-align:center;line-height:1.25}
+.booking .phone,.booking .phone b{color:var(--mute)}
+@media(min-width:761px){.who{grid-column:1;grid-row:1}.pic{grid-column:2;grid-row:1;min-height:250px}}
+@media(max-width:760px){
+ .who{padding:30px 27px;gap:0}
+ .who h1{font-size:clamp(29px,7.4vw,38px)}
+ .who .rule{margin:20px 0 14px}
+ .who .spec{font-size:16px}
+ .guide{grid-row:auto;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:20px}
+ .guide .guide-book{width:56px;height:76px}
+ .guide-book span{font-size:23px}
+ .guide h2{font-size:23px}
+ .guide .guide-download{grid-column:1/-1;width:100%;padding-left:16px}
+ .guide-download .download-label{font-size:15px}
+ .guide-download .download-meta{font-size:11px}
+ .booking{grid-template-columns:minmax(0,1fr);gap:15px}
+ .pic{min-height:210px}
+}
 </style>
 </head>
 <body>
@@ -119,8 +154,36 @@ footer a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-r
    <div class="rule" aria-hidden="true"></div>
    <p class="spec">Врач акушер-гинеколог, УЗИ органов малого таза</p>
   </div>
+
+ </section>
+
+ <section class="guide" id="patient-guide" aria-labelledby="guide-title">
+  <div class="guide-book" aria-hidden="true"><span>MI</span></div>
   <div>
-   <a class="btn main" href="https://wa.me/77753224611?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B8%D1%91%D0%BC%20%D0%BA%20%D0%B4%D0%BE%D0%BA%D1%82%D0%BE%D1%80%D1%83%20%D0%9C%D0%B5%D0%B9%D1%80%D0%B0%D0%BC%D0%B3%D1%83%D0%BB%D1%8C%20%D0%A5%D0%B0%D0%BC%D0%B8%D0%B4%D1%83%D0%BB%D0%BB%D0%B0%D0%B5%D0%B2%D0%BD%D0%B5." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Записаться</a>
+   <p class="meta">Бесплатный гайд от врача</p>
+   <h2 id="guide-title">Ваш визит к гинекологу</h2>
+   <p>Я подготовила для вас памятку, чтобы первый визит прошёл спокойно, комфортно и без лишних обследований.</p>
+   <ul class="guide-topics">
+    <li>Как подготовиться к осмотру</li>
+    <li>Какие анализы взять с собой</li>
+    <li>Что можно пройти на приёме</li>
+   </ul>
+  </div>
+  <a class="guide-download" id="guide-download" href="./Dr.Ikhsanova%20Meiramgul.pdf" download="Dr.Ikhsanova Meiramgul.pdf">
+   <span><span class="download-label">Скачать бесплатный гайд</span><span class="download-meta">PDF · 9 страниц · без регистрации</span></span>
+   <span class="download-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></span>
+  </a>
+ </section>
+
+ <section class="booking" aria-labelledby="booking-title">
+  <div class="booking-copy">
+   <p class="booking-meta">Когда будете готовы</p>
+   <h2 id="booking-title">Запись на приём</h2>
+   <p>Буду рада помочь вам. Для записи свяжитесь со мной через WhatsApp.</p>
+   <p class="booking-note">Скачивать памятку для записи необязательно.</p>
+  </div>
+  <div class="booking-action">
+   <a class="btn main" href="https://wa.me/77753224611?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B8%D1%91%D0%BC%20%D0%BA%20%D0%B4%D0%BE%D0%BA%D1%82%D0%BE%D1%80%D1%83%20%D0%9C%D0%B5%D0%B9%D1%80%D0%B0%D0%BC%D0%B3%D1%83%D0%BB%D1%8C%20%D0%A5%D0%B0%D0%BC%D0%B8%D0%B4%D1%83%D0%BB%D0%BB%D0%B0%D0%B5%D0%B2%D0%BD%D0%B5." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Записаться на приём</a>
    <p class="phone">WhatsApp: <b>+7 775 322 46 11</b></p>
   </div>
  </section>
@@ -177,18 +240,7 @@ footer a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-r
  </div>
 
 
- <section class="guide" id="patient-guide" aria-labelledby="guide-title">
-  <div class="guide-book" aria-hidden="true"><span>MI</span></div>
-  <div>
-   <p class="meta">Женское здоровье</p>
-   <h2 id="guide-title">Памятка пациентке</h2>
-   <p>Ваш визит к гинекологу: как подготовиться к приёму спокойно и без лишних обследований.</p>
-  </div>
-  <a class="guide-download" id="guide-download" href="./Dr.Ikhsanova%20Meiramgul.pdf" download="Dr.Ikhsanova Meiramgul.pdf">
-   <span><span class="download-label">Скачать памятку</span><span class="download-meta">PDF · 9 страниц · 1,23 МБ</span></span>
-   <span class="download-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></span>
-  </a>
- </section>
+
 
  <section class="loc">
   <div class="pin"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
